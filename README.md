@@ -31,6 +31,7 @@ The project is open-ended and could include any number of features, but **at a m
   - trigger automatically when it detects the completion of an ingested data job
   - be adequately logged and monitored
   - populate the dimension and fact tables of a single "star" schema in the warehouse (see details below)
+- A Database to serve as your data warehouse.
 - A Python application that loads the data into a prepared data warehouse at defined intervals. Again the application should be adequately logged and monitored.
 - A visual presentation that allows users to view useful data in the warehouse (more on this below).
 
@@ -46,7 +47,7 @@ The primary data source for the project is a moderately complex (but not very la
 
 Each project team will be given read-only access credentials to this database. The full ERD for the database is detailed [here](https://dbdiagram.io/d/6332fecf7b3d2034ffcaaa92).
 
-In addition, you will be given credentials for a data warehouse hosted in the Northcoders AWS account. The data will have to be remodelled for this warehouse into three overlapping star schemas. You can find the ERDs for these star schemas:
+In addition, you will be required to create the data warehouse and host this on your teams chosen AWS account. The data will have to be remodelled for this warehouse into three overlapping star schemas. You can find the ERDs for these star schemas:
 
 - ["Sales" schema](https://dbdiagram.io/d/637a423fc9abfc611173f637)
 - ["Purchases" schema](https://dbdiagram.io/d/637b3e8bc9abfc61117419ee)
@@ -121,13 +122,12 @@ that can read data in real-time from the warehouse. Examples of such application
 - a BI dashboard, such as [AWS Quicksight](https://aws.amazon.com/quicksight/). Alternatives include the
   free tiers of well-known tools such as [Power BI](https://www.microsoft.com/en-gb/power-platform/products/power-bi)
   or [Tableau](https://www.tableau.com/en-gb). There is also the open-source [Superset](https://superset.apache.org/)
-  tool. _Northcoders tutors can help you with the setup and configuration of Quicksight but if you choose to
-  use any other tool, you must take responsibility for setting it up yourself._
+  tool.
 - a Jupyter notebook containing graphical elements from a library such as [matplotlib](https://matplotlib.org/)
   or [Seaborn](https://seaborn.pydata.org/)
 - a [Shiny app](https://shiny.posit.co/) or [Steamlit](https://streamlit.io/) front-end.
 
-This aspect of the project should not be tackled until the final week of the course, more details will be given then. The major focus of your efforts should be to get the data into the data warehouse.
+This aspect of the project should not be tackled until you have data arriving in your data warehouse. The major focus of your efforts should be to get the data into the data warehouse.
 
 ![img](./mvp.png)
 
@@ -150,9 +150,9 @@ You need to create:
 1. A Cloudwatch alert should be generated in the event of a major error - this should be sent to email.
 1. A second S3 bucket for "processed" data.
 1. A Python application to transform data landing in the "ingestion" S3 bucket and place the results in the "processed" S3 bucket. The data should be transformed to conform to the warehouse schema (see above). The job should be triggered by either an S3 event triggered when data lands in the ingestion bucket, or on a schedule. Again, status and errors should be logged to Cloudwatch, and an alert triggered if a serious error occurs.
+1. A Database to serve as your data warehouse.
 1. A Python application that will periodically schedule an update of the data warehouse from the data in S3. Again, status and errors should be logged to Cloudwatch, and an alert triggered if a serious error occurs.
-1. **In the final week of the course**, you should be asked to create a simple visualisation such as
-   described above. In practice, this will mean creating SQL queries to answer common business questions. Depending on the complexity of your visualisation tool, other coding may be required too.
+1. A simple visualisation such as described above. In practice, this will mean creating SQL queries to answer common business questions. Depending on the complexity of your visualisation tool, other coding may be required too.
 
 ## Possible Extensions
 
@@ -167,7 +167,7 @@ There are several ways to extend the scope of the project.
 
 ## Finally...
 
-This is a fairly realistic simulation of a typical data engineering project. In the real world, such a project would be undertaken over several weeks by a team of experienced data engineers. _It is highly unlikely that you will have time to complete a fully-functioning, "production-ready" solution._ However, you will have an opportunity to tackle lots of the typical problems faced in a real project and put your skills in Python, data, and DevOps to good use. As always, the journey is more important than the destination.
+This is a fairly realistic simulation of a typical data engineering project. In the real world, such a project would be undertaken over several weeks by a team of experienced data engineers. You will have an opportunity to tackle lots of the typical problems faced in a real project and put your skills in Python, data, and DevOps to good use. As always, the journey is more important than the destination.
 
 **Above all, don't rush**: it will be better to deliver a high-quality MVP than a more complex but poorly-engineered platform.
 
