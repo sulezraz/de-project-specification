@@ -127,7 +127,7 @@ that can read data in real-time from the warehouse. Examples of such application
   or [Seaborn](https://seaborn.pydata.org/)
 - a [Shiny app](https://shiny.posit.co/) or [Steamlit](https://streamlit.io/) front-end.
 
-This aspect of the project should not be tackled until you have data arriving in your data warehouse. The major focus of your efforts should be to get the data into the data warehouse.
+This aspect of the project should not be tackled until you have data arriving in your data warehouse. The major focus of your initial efforts should be to get the data into the data warehouse.
 
 ![img](./mvp.png)
 
@@ -154,13 +154,12 @@ You need to create:
 1. A Python application that will periodically schedule an update of the data warehouse from the data in S3. Again, status and errors should be logged to Cloudwatch, and an alert triggered if a serious error occurs.
 1. A simple visualisation such as described above. In practice, this will mean creating SQL queries to answer common business questions. Depending on the complexity of your visualisation tool, other coding may be required too.
 
-## Possible Extensions
+## Extensions
 
-If you have time, you can enhance the MVP. **The initial focus for any enhancement should be to ensure that all
-of the tables in the data warehouse are being updated**.
+Once you've completed the MVP, you can enhance it:
 
-There are several ways to extend the scope of the project.
-
+1. Serve your processed data over an EC2 hosted FastAPI
+1. Add a machine learning model which classifies and labels your processed data
 1. Ingest data from an external API - eg you could retrieve relevant daily foreign exchange rates from `https://github.com/fawazahmed0/exchange-api`. You can use the `requests` library to make the request and then save the results in S3.
 1. Ingest data from a file source - eg another S3 bucket. We can provide JSON files in a remote S3 bucket that
    can be fetched at intervals.
