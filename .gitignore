@@ -42,4 +42,4 @@ crash.*.log
 # Generated Python packaging files
 *.egg-info/
 build/
-dist/
+dist/.coverage
