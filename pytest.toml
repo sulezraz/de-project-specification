@@ -1,0 +1,5 @@
+[pytest]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+strict = true  # Enable pytest's additional strict checks
