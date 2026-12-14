@@ -15,7 +15,7 @@ __pycache__/
 # Terraform downloaded providers and modules
 .terraform/
 *.terraform/*
-**/.terraform*
+**/.terraform/*
 terraform/init.sh
 
 # Terraform state, backups and temporary state lock
