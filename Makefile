@@ -63,6 +63,17 @@ create-test-env: .env.test
 
 create-envs: create-dev-env create-test-env
 
+# ── Data extraction and ingestion ───────────────────────────────
+.PHONY: extract ingest
+
+# Extract records from ToteSys and save them locally as CSV files.
+extract:
+	$(call execute_in_env, python -m src.extract)
+
+# Retrieve the ingestion bucket name and upload CSV files to S3.
+ingest:
+	$(call execute_in_env, DATA_BUCKET=$$(terraform -chdir=tf-infra output -raw ingestion_bucket_name) && export DATA_BUCKET && python -m src.raw_ingest)
+
 
 # ── Run security scanning and Python formatting ──────────────────
 .PHONY: security-test audit check-black run-black run-ruff run-ruff-fix
