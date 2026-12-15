@@ -8,3 +8,4 @@ def db_credentials(monkeypatch):
     monkeypatch.setenv("PGPASSWORD", "test_password")
     monkeypatch.setenv("PGHOST", "localhost")
     monkeypatch.setenv("PGPORT", "5432")
+
