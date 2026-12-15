@@ -1,9 +1,20 @@
 data "archive_file" "ingestion_zip" {
     type = "zip"
-    source_file = "${path.module}/../src/raw_ingest.py"
     output_path = "${path.module}/../src/raw_ingest.zip"
-}
 
+    source {
+        content = file("${path.module}/../src/raw_ingest.py")
+        filename = "raw_ingest.py"
+    }
+
+    dynamic "source" {
+        for_each = fileset("${path.module}/../data", "**/*")
+        content {
+        content = file("${path.module}/../data/${source.value}")
+        filename = "data/${source.value}"
+    }
+    }
+}
 resource "aws_lambda_function" "ingestion_lambda" {
     function_name = "etl-ingestion-lambda"
     role = aws_iam_role.iam_base.arn
