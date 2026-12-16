@@ -8,7 +8,7 @@ data "archive_file" "ingestion_zip" {
     }
 
     source {
-        content = file("${path.module}/..src/extract.py")
+        content = file("${path.module}/../src/extract.py")
         filename = "extract.py"
     }
 }
