@@ -9,6 +9,8 @@ def db_credentials(monkeypatch):
     monkeypatch.setenv("PGPASSWORD", "test_password")
     monkeypatch.setenv("PGHOST", "localhost")
     monkeypatch.setenv("PGPORT", "5432")
+    
+@pytest.fixture
 def sample_address_df():
     """Shared raw sample address matching totesys schema"""
     return pd.DataFrame(
