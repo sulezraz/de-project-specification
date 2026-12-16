@@ -46,5 +46,5 @@ dist/.coverage
 
 # Zipped python files for lambda
 src/raw_ingest.zip
-
 data/
+layer_build/
