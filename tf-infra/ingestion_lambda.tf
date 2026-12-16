@@ -11,6 +11,11 @@ data "archive_file" "ingestion_zip" {
         content = file("${path.module}/../src/extract.py")
         filename = "extract.py"
     }
+
+    source {
+        content = file("${path.module}/../src/connection.py")
+        filename = "connection.py"
+    }
 }
 
 resource "aws_lambda_function" "ingestion_lambda" {
@@ -18,13 +23,15 @@ resource "aws_lambda_function" "ingestion_lambda" {
     role = aws_iam_role.iam_base.arn
     filename = data.archive_file.ingestion_zip.output_path
     runtime = "python3.13"
-    handler = "raw_ingest.lambda_handler"
+    handler = "extract.lambda_handler"
     source_code_hash = data.archive_file.ingestion_zip.output_base64sha256
+    timeout = 60
 
     environment {
         variables = {
-            S3_BUCKET_NAME = aws_s3_bucket.etl_ingestion.id
-        }
+        S3_BUCKET_NAME = aws_s3_bucket.etl_ingestion.id
+        DB_SECRET_NAME = data.aws_secretsmanager_secret.source_db.name
+    }
     }
 }
 
