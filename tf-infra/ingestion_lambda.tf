@@ -26,6 +26,12 @@ resource "aws_lambda_function" "ingestion_lambda" {
     handler = "extract.lambda_handler"
     source_code_hash = data.archive_file.ingestion_zip.output_base64sha256
     timeout = 60
+    memory_size      = 512
+
+    layers = [
+    aws_lambda_layer_version.ingestion_deps_layer.arn,
+    "arn:aws:lambda:eu-west-2:336392948345:layer:AWSSDKPandas-Python313:17"
+    ]
 
     environment {
         variables = {
@@ -113,24 +119,10 @@ resource "aws_iam_policy" "cloudwatch_policy" {
     })
 }
 
-resource "null_resource" "create_dependencies" {
-  provisioner "local-exec" {
-    command = "pip install -r ${path.module}/../requirements.txt -t ${path.module}/../dependencies/python"
-  }
-
-  triggers = {
-    dependencies = filemd5("${path.module}/../requirements.txt")
-  }
-}
-
-data "archive_file" "layer_code" {
-  type        = "zip"
-  output_path = "${path.module}/../packages/layer/layer.zip"
-  source_dir  = "${path.module}/../dependencies"
-}
-
-resource "aws_lambda_layer_version" "dependencies" {
-  layer_name = "requests_library_layer"
-  s3_bucket  = aws_s3_object.lambda_layer.bucket
-  s3_key     = aws_s3_object.lambda_layer.key
+resource "aws_lambda_layer_version" "ingestion_deps_layer" {
+  layer_name          = "etl-ingestion-dependencies"
+  description         = "Contains psycopg and python-dotenv for ETL ingestion"
+  filename            = "${path.module}/../layer_build/ingestion_deps.zip"
+  source_code_hash    = filebase64sha256("${path.module}/../layer_build/ingestion_deps.zip")
+  compatible_runtimes = ["python3.13"]
 }
