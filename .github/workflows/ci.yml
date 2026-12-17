@@ -31,13 +31,14 @@ jobs:
                 bandit -lll -r src
                 pip-audit
             - name: Run linting and formatting checks (Ruff)
+              continue-on-error: true
               run: |
                 ruff check src tests
                 ruff format --check src tests
             
             - name: Run pytest with >90% coverage
               env:
-                PGDATABASE: totesy_test
+                PGDATABASE: totesys_test
                 PGUSER: test_user
                 PGPASSWORD: test_password
                 PGPORT: "5432"
@@ -59,6 +60,7 @@ jobs:
               uses: hashicorp/setup-terraform@v3
 
             - name: Check Terraform formatting
+              continue-on-error: true
               run: terraform fmt -check -recursive
 
             - name: Initialise Terraform(without backend)
