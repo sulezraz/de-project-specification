@@ -66,8 +66,16 @@ jobs:
             - name: Initialise Terraform(without backend)
               run: terraform init -backend=false
 
+            - name: Create placeholder Lambda zip packages for validation
+              working-directory: .
+              run: |
+                mkdir -p layer_build
+                touch layer_build/ingestion_deps.zip
+
             - name: Validate Terraform configuration
               run: terraform validate
+            
+            
 
     deploy-aws:
         name: Deploy Infrastructure & Code to AWS
