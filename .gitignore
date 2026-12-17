@@ -1,51 +1,52 @@
-# Virtual environments
-venv/
-.venv/
+# Environment files and private keys
+.env
+.env.*
+*.key
+*.pem
 
-# Cache
+# Python virtual environments
+.venv/
+venv/
+
+# Python, pytest and Ruff caches
 __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache
 
-# Environment files
-.env
-.env.*
+# Test coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
 
-# Terraform downloaded providers and modules
+# Python packaging
+*.egg-info/
+build/
+
+# Local pipeline data
+data/
+
+# Lambda builds and ZIP archives
+layer_build/
+*.zip
+
+# Terraform providers, modules and local setup
 .terraform/
 *.terraform/*
-**/.terraform/*
 terraform/init.sh
 
-# Terraform state, backups and temporary state lock
+# Terraform state, backups and locks
 *.tfstate
 *.tfstate.*
 .terraform.tfstate.lock.info
 
-# Terraform variable files — may contain credentials
+# Terraform variables and saved plans may contain credentials
 *.tfvars
 *.tfvars.json
-
-# Saved Terraform plans — may contain sensitive values
 *.tfplan
 tfplan
 
 # Terraform crash logs
 crash.log
 crash.*.log
-
-# SSH private keys
-*.pem
-*.key
-
-# Generated Python packaging files
-*.egg-info/
-build/
-dist/.coverage
-
-# Zipped python files for lambda
-src/raw_ingest.zip
-data/
-layer_build/
-*.zip

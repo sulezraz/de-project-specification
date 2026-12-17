@@ -1,3 +1,6 @@
+# Use this Makefile to set up the ToteSys development environment, install dependencies,
+# lint and format Python and SQL, run security checks and measure test coverage.
+
 # ── Project configuration ────────────────────────────────────────
 PROJECT_NAME = totesys-data-pipeline
 REGION = eu-west-2
