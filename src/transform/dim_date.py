@@ -44,7 +44,7 @@ def write_dim_date_to_parquet(dataframe: pd.DataFrame):
     return filename
 
 
-def load_parquet_to_s3(filename, bucket_name):
+def upload_parquet_to_s3(filename: str, bucket_name: str):
     s3 = boto3.client("s3")
 
     s3.upload_file(
@@ -53,3 +53,9 @@ def load_parquet_to_s3(filename, bucket_name):
         , Key=f"dim_date/{filename}.csv"
     )
 
+
+
+def generate_and_upload_dim_date(bucket_name: str):    
+    df = generate_dim_date()
+    filename = write_dim_date_to_parquet(df)
+    upload_parquet_to_s3(filename, bucket_name)
