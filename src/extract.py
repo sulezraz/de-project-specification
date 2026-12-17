@@ -1,4 +1,4 @@
-from src.connection import get_connection
+from connection import get_connection
 from psycopg import sql
 import csv
 import pandas as pd

@@ -1,7 +1,7 @@
 import boto3
 import os
 from datetime import datetime, timezone
-from src.extract import extract_data
+from extract import extract_data
 import json
 import logging
 
