@@ -31,7 +31,7 @@ def save_last_updated_state(bucket: str, state: dict): # creates or updates the 
 
     
 def lambda_handler(event, context):
-    bucket = os.environ["DATA_BUCKET"]
+    bucket = os.environ["S3_BUCKET_NAME"]
     now = datetime.now(timezone.utc)
     run_timestamp = now.strftime("%Y%m%d_%H%M%S")
     next_checkpoint = now.strftime("%Y-%m-%d %H:%M:%S")
