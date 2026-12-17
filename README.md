@@ -18,7 +18,7 @@ git clone https://github.com/YOUR_USERNAME/de-project-specification.git
 cd de-project-specification
 ```
 
-#### #### 2. Set up with Make
+#### 2. Set up with Make
 Run these **from the project's root directory**, in this order:
 ```bash
 make requirements && source .venv/bin/activate  # Create .venv, install dependencies and activate it
@@ -26,18 +26,6 @@ make create-envs                               # Create .env.development and .en
 ```
 
 The Makefile temporarily activates `.venv` when running Python commands. Once Make finishes, the temporary shell closes, so you must activate `.venv` separately to keep it active in your terminal.
-
-Verify that the virtual environment is active:
-```bash
-python -c "import sys; print('Using a venv:', sys.prefix != sys.base_prefix); print('Python path:', sys.executable)"
-```
-
-Expected output:
-```text
-Using a venv: True
-Python path: /path/to/de-project-specification/.venv/bin/python
-```
-
 
 #### 3. Configure environment variables
 Update `.env.development` with your read-only ToteSys database credentials:
@@ -53,22 +41,62 @@ Configure `.env.test` separately for the test database.
 
 Ensure both environment files are included in `.gitignore` to prevent credentials from being committed to GitHub.
 
-#### 4. Run project checks
-Once the source code and tests are in place, run:
+### Part 2: Checks
+
+#### 1. Verify the virtual environment
+```bash
+python -c "import sys; print('Using a venv:', sys.prefix != sys.base_prefix); print('Python path:', sys.executable)"
+```
+
+Expected output:
+```text
+Using a venv: True
+Python path: /path/to/de-project-specification/.venv/bin/python
+```
+
+#### 2. Check the ToteSys connection with psql
+Run this command in your terminal and enter the ToteSys password when prompted.
+```bash
+psql -h nc-data-eng-totesys-production.chpsczt8h1nu.eu-west-2.rds.amazonaws.com -U project_team_01 -d totesys
+```
+
+At the `totesys=>` prompt, run these commands without semicolons.
+```text
+\conninfo
+\dt
+```
+
+Check that `\conninfo` shows the `totesys` database and `\dt` lists all 11 source tables.
+
+Optionally save the table list, `sales_order` structure and five sample rows. This overwrites `database_review.txt` if it exists.
+```sql
+\o database_review.txt
+\dt
+\d sales_order
+SELECT * FROM sales_order LIMIT 5;
+\o
+```
+
+The final `\o` restores terminal output.
+Enter `\q` to return to the shell before running the project checks.
+
+#### 3. Run project checks
+Choose the command for the checks you want to run. Use `make run-checks-fix` only if you want to apply automatic fixes.
 ```bash
 make run-tests      # Run tests with a minimum coverage requirement of 91%
 make run-checks     # Run security, formatting, linting, SQL and test checks
 make run-checks-fix # Automatically fix formatting and linting issues, then run all checks
 ```
 
-### Part 2: Data Extraction and Ingestion
+### Part 3: Data Extraction and Ingestion
 
 #### 1. Provision AWS infrastructure
-
-Ensure your AWS credentials are configured before deploying the infrastructure.
+Before deploying, check the following:
+- AWS account and identity using `aws sts get-caller-identity`.
+- **IAM role** permissions.
+- Terraform state bucket and **Secrets Manager** access.
 
 From the project's root directory, run:
-
 ```bash
 cd tf-infra
 terraform init
@@ -80,9 +108,7 @@ cd ..
 Terraform provisions the S3 ingestion and processed buckets required for the data pipeline.
 
 #### 2. Extract data from ToteSys
-
 From the project's root directory, run:
-
 ```bash
 make extract
 ```
@@ -92,9 +118,7 @@ The extraction process connects to the ToteSys PostgreSQL database using Psycopg
 The extracted data is stored in CSV format within the data/raw/ directory, with column headers dynamically retrieved from the database.
 
 #### 3. Ingest data into S3
-
 From the project's root directory, run:
-
 ```bash
 make ingest
 ```
