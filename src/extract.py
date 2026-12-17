@@ -1,30 +1,35 @@
-from src.connection import get_connection
+from connection import get_connection
 from psycopg import sql
 import csv
 import pandas as pd
 
-def extract_data(table_name):
+def extract_data(table_name,last_updated):
     with get_connection() as conn:
         with conn.cursor() as cursor:
-            query = sql.SQL("SELECT * FROM {}").format(
+            query = sql.SQL("""
+                SELECT *
+                FROM {}
+                WHERE last_updated > %s
+            """).format(
                 sql.Identifier(table_name)
             )
 
-            cursor.execute(query)
-            columns = [col.name for col in cursor.description]
+            cursor.execute(query, (last_updated,))
+            
             records = cursor.fetchall()
 
-            file_path = f"data/raw/{table_name}.csv"
+            if not records: # If nothing has been updated stop and return None
+                return None 
+
+            columns = [col.name for col in cursor.description]
+
+        file_path = f"/tmp/{table_name}.csv"
             
-            with open (file_path,"w",newline = "") as file:
-                writer = csv.writer(file)
-                writer.writerow(columns)
-                writer.writerows(records)
+        with open (file_path,"w",newline = "") as file:
+            writer = csv.writer(file)
+            writer.writerow(columns)
+            writer.writerows(records)
             
-            return file_path
+        return file_path
 
 
-if __name__ == "__main__":
-    tables = ["sales_order","design","currency","staff","counterparty","address","department","purchase_order","payment_type","payment","transaction"]
-    for table in tables:
-        extract_data(table)
