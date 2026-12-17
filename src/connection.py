@@ -15,7 +15,7 @@ def get_connection(database=None):
             client.get_secret_value(SecretId=secret_name)["SecretString"]
         )
         for key, value in secret.items():
-            os.environ.setdefault(key, str(value))
+            os.environ[key] = str(value)
 
 
     db_name = database or os.getenv("PGDATABASE")
