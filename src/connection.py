@@ -13,7 +13,7 @@ def get_connection(database=None):
     db_port = os.getenv("PGPORT")
 
     if not db_name:
-        raise RuntimeError("DB_NAME NOT SET")
+        raise RuntimeError("PGDATABASE NOT SET")
 
     connection = psycopg.connect(
         dbname=db_name,

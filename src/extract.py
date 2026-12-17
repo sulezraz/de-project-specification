@@ -1,26 +1,36 @@
-from src.connection import get_connection
+from connection import get_connection
 from psycopg import sql
 import csv
 import pandas as pd
 from raw_ingest import ingest
 
-def lambda_handler(event,context):
-    tables = ["sales_order","design","currency","staff","counterparty","address","department","purchase_order","payment_type","payment","transaction"]
-    for table in tables:
-        with get_connection() as conn:
-            with conn.cursor() as cursor:
-                query = sql.SQL("SELECT * FROM {}").format(
-                    sql.Identifier(table)
-                )
+def extract_data(table_name,last_updated):
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+            query = sql.SQL("""
+                SELECT *
+                FROM {}
+                WHERE last_updated > %s
+            """).format(
+                sql.Identifier(table_name)
+            )
 
-                cursor.execute(query)
-                columns = [col.name for col in cursor.description]
-                records = cursor.fetchall()
-
-                file_path = f"/tmp/data/raw/{table}.csv"
+            cursor.execute(query, (last_updated,))
             
-                with open (file_path,"w",newline = "") as file:
-                    writer = csv.writer(file)
-                    writer.writerow(columns)
-                    writer.writerows(records)
-                ingest(file)
+            records = cursor.fetchall()
+
+            if not records: # If nothing has been updated stop and return None
+                return None 
+
+            columns = [col.name for col in cursor.description]
+
+        file_path = f"/tmp/{table_name}.csv"
+            
+        with open (file_path,"w",newline = "") as file:
+            writer = csv.writer(file)
+            writer.writerow(columns)
+            writer.writerows(records)
+            
+        return file_path
+
+
