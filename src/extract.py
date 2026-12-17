@@ -2,7 +2,6 @@ from connection import get_connection
 from psycopg import sql
 import csv
 import pandas as pd
-from raw_ingest import ingest
 
 def extract_data(table_name,last_updated):
     with get_connection() as conn:
