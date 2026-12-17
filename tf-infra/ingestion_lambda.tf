@@ -7,14 +7,17 @@ data "archive_file" "ingestion_zip" {
         filename = "raw_ingest.py"
     }
 
-    dynamic "source" {
-        for_each = fileset("${path.module}/../data", "**/*")
-        content {
-        content = file("${path.module}/../data/${source.value}")
-        filename = "data/${source.value}"
+    source {
+        content = file("${path.module}/../src/extract.py")
+        filename = "extract.py"
     }
+
+    source {
+        content = file("${path.module}/../src/connection.py")
+        filename = "connection.py"
     }
 }
+
 resource "aws_lambda_function" "ingestion_lambda" {
     function_name = "etl-ingestion-lambda"
     role = aws_iam_role.iam_base.arn
@@ -22,11 +25,19 @@ resource "aws_lambda_function" "ingestion_lambda" {
     runtime = "python3.13"
     handler = "raw_ingest.lambda_handler"
     source_code_hash = data.archive_file.ingestion_zip.output_base64sha256
+    timeout = 60
+    memory_size      = 512
+
+    layers = [
+    aws_lambda_layer_version.ingestion_deps_layer.arn,
+    "arn:aws:lambda:eu-west-2:336392948345:layer:AWSSDKPandas-Python313:17"
+    ]
 
     environment {
         variables = {
-            S3_BUCKET_NAME = aws_s3_bucket.etl_ingestion.id
-        }
+        S3_BUCKET_NAME = aws_s3_bucket.etl_ingestion.id
+        DB_SECRET_NAME = data.aws_secretsmanager_secret.source_db.name
+    }
     }
 }
 
@@ -106,4 +117,12 @@ resource "aws_iam_policy" "cloudwatch_policy" {
         }
     ] 
     })
+}
+
+resource "aws_lambda_layer_version" "ingestion_deps_layer" {
+  layer_name          = "etl-ingestion-dependencies"
+  description         = "Contains psycopg and python-dotenv for ETL ingestion"
+  filename            = "${path.module}/../layer_build/ingestion_deps.zip"
+  source_code_hash    = filebase64sha256("${path.module}/../layer_build/ingestion_deps.zip")
+  compatible_runtimes = ["python3.13"]
 }
