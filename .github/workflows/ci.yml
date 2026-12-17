@@ -68,8 +68,9 @@ jobs:
 
             - name: Create placeholder Lambda zip packages for validation
               run: |
-                mkdir -p layer_build
-                touch layer_build/ingestion_deps.zip
+                mkdir -p "$GITHUB_WORKSPACE/layer_build"
+                touch "$GITHUB_WORKSPACE/layer_build/ingestion_deps.zip"
+                ls -la ../layer_build/
 
             - name: Validate Terraform configuration
               run: terraform validate
