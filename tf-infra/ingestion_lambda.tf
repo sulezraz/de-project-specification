@@ -23,7 +23,7 @@ resource "aws_lambda_function" "ingestion_lambda" {
     role = aws_iam_role.iam_base.arn
     filename = data.archive_file.ingestion_zip.output_path
     runtime = "python3.13"
-    handler = "extract.lambda_handler"
+    handler = "raw_ingest.lambda_handler"
     source_code_hash = data.archive_file.ingestion_zip.output_base64sha256
     timeout = 60
     memory_size      = 512
