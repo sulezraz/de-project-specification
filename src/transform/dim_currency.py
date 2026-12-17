@@ -19,11 +19,7 @@ CURRENCY_NAMES = {
 
 
 def transform_dim_currency(currency_df: pd.DataFrame) -> pd.DataFrame:
-    """Format source currency records for the warehouse currency dimension.
 
-    The source file contains currency IDs and codes only, so names are derived
-    from the ISO currency codes present in the project data.
-    """
     if not isinstance(currency_df, pd.DataFrame):
         raise TypeError("currency_df must be a pandas DataFrame")
 
@@ -80,7 +76,6 @@ def write_dim_currency_to_s3(
     run_date: date | None = None,
     s3_client: Any | None = None,
 ) -> str:
-    """Transform currencies, write a dated parquet object, and return its S3 key."""
     if not processed_bucket or not processed_bucket.strip():
         raise ValueError("processed_bucket must be a non-empty bucket name")
 

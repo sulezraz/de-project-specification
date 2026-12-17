@@ -14,7 +14,6 @@ DIM_DESIGN_COLUMNS = [
 
 
 def transform_dim_design(design_df: pd.DataFrame) -> pd.DataFrame:
-    """Select and format source design records for the warehouse dimension."""
     if not isinstance(design_df, pd.DataFrame):
         raise TypeError("design_df must be a pandas DataFrame")
 
@@ -63,7 +62,6 @@ def write_dim_design_to_s3(
     run_date: date | None = None,
     s3_client: Any | None = None,
 ) -> str:
-    """Transform designs, write a dated parquet object, and return its S3 key."""
     if not processed_bucket or not processed_bucket.strip():
         raise ValueError("processed_bucket must be a non-empty bucket name")
 
