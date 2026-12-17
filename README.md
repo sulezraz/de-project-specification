@@ -34,6 +34,9 @@ make create-envs                               # Create .env.development and .en
 
 The Makefile temporarily activates `.venv` when running Python commands. Once Make finishes, the temporary shell closes, so you must activate `.venv` separately to keep it active in your terminal.
 
+**Source database
+Northcoders provides read-only access to ToteSys, a PostgreSQL database hosted on Amazon RDS in London (`eu-west-2`). You can connect directly without creating or seeding a local copy.
+
 #### 4. Configure environment variables
 Update `.env.development` with your read-only ToteSys database credentials:
 ```env
@@ -101,13 +104,18 @@ make run-checks-fix # Automatically fix formatting and linting issues, then run 
 
 Use Terraform to set up the shared S3 buckets, ingestion Lambda, dependency layer and IAM permissions. If the team has already deployed the pipeline, skip to **Part 4** to run ingestion.
 
-#### 1. Check AWS access and prerequisites
+#### 1. Access the shared AWS Console
+1. Sign in to your AWS account. In the top-right account menu, choose **Switch role** or **Add session → Switch role** if multi-session support is enabled.
+2. Enter account ID `240837126900` and role `ETLPipelineTeamRole`, then choose **Switch Role**. Your AWS identity needs permission to assume this role.
+3. Confirm the shared account is active and select **Europe (London) — `eu-west-2`**.
+
+#### 2. Check AWS access and prerequisites
 - Before deploying, check the following:
 - AWS account and identity using `aws sts get-caller-identity`.
 - **IAM role** permissions.
 - Terraform state bucket and **Secrets Manager** access.
 
-#### 2. Build the Lambda layer and review the plan
+#### 3. Build the Lambda layer and review the plan
 From the project root with `.venv` active, build `layer_build/ingestion_deps.zip` before validating Terraform.
 ```bash
 chmod +x scripts/build_layer.sh
@@ -120,7 +128,7 @@ terraform validate
 terraform plan
 ```
 
-#### 3. Deploy the reviewed changes
+#### 4. Deploy the reviewed changes
 **Applying changes affects the whole team's AWS environment.** Stop if the plan shows unexpected changes, replacements or deletions, especially removal of the ingestion schedule or its IAM role.
 
 If the team intends to deploy these changes, run the following from `tf-infra` and review the plan again before confirming.

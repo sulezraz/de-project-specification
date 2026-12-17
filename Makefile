@@ -64,7 +64,7 @@ create-test-env: .env.test
 create-envs: create-dev-env create-test-env
 
 # ── Run security scanning and Python formatting ──────────────────
-.PHONY: security-test audit check-black run-black run-ruff run-ruff-fix
+.PHONY: security-test audit check-ruff-format run-ruff-format run-ruff run-ruff-fix
 
 # Scan Python source code for high-severity security vulnerabilities.
 security-test:
@@ -75,12 +75,12 @@ audit:
 	$(call execute_in_env, pip-audit)
 
 # Check Python formatting without modifying files.
-check-black:
-	$(call execute_in_env, black --check .)
+check-ruff-format:
+	$(call execute_in_env, ruff format --check .)
 
-# Automatically format Python files using Black.
-run-black:
-	$(call execute_in_env, black .)
+# Automatically format Python files using Ruff.
+run-ruff-format:
+	$(call execute_in_env, ruff format .)
 
 # Check Python files for linting violations without modifying files.
 run-ruff:
@@ -122,11 +122,11 @@ run-tests: check-coverage
 .PHONY: run-checks run-checks-fix
 
 # Run security, formatting, linting, SQL and test checks without modifying source files.
-run-checks: security-test audit check-black run-ruff run-sql-lint run-tests
+run-checks: security-test audit check-ruff-format run-ruff run-sql-lint run-tests
 
 # Automatically fix Python and SQL formatting and linting issues, then run all checks.
 run-checks-fix:
 	$(MAKE) run-ruff-fix
-	$(MAKE) run-black
+	$(MAKE) run-ruff-format
 	$(MAKE) run-sql-format
 	$(MAKE) run-checks

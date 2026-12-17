@@ -1,0 +1,25 @@
+# Ruff uses these rules to check Python code for common mistakes and keep formatting
+# consistent across the ETL pipeline and its tests.
+
+[tool.ruff]
+# Match the lowest Python version used in CI.
+target-version = "py312"
+line-length = 88
+indent-width = 4
+extend-exclude = ["layer_build", ".terraform"]
+
+[tool.ruff.lint]
+# Keep Ruff's defaults and enable these rule groups in full.
+extend-select = [
+    "B",    # Common Python bugs
+    "DTZ",  # Timezone-aware dates and times
+    "G",    # Logging practices
+    "UP",   # Modern Python syntax
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"
+docstring-code-format = true
