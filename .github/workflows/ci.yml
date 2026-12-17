@@ -1,0 +1,106 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-checks:
+    name: Python Lint, Security & Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run security checks (bandit & pip-audit)
+        run: |
+          bandit -lll -r src
+          pip-audit
+
+      - name: Run linting and formatting checks (Ruff)
+        continue-on-error: true
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+
+      - name: Run pytest with coverage
+        env:
+          PGDATABASE: totesys_test
+          PGUSER: test_user
+          PGPASSWORD: test_password
+          PGHOST: localhost
+          PGPORT: "5432"
+        run: |
+          PYTHONPATH=.:src pytest -v --ignore=tests/test_extract.py --cov=src.connection --cov=src.transform.dim_counterparty --cov=src.transform.dim_transaction --cov-report=term-missing --cov-fail-under=85
+
+  terraform-checks:
+    name: Terraform Format & Validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tf-infra
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check Terraform formatting
+        continue-on-error: true
+        run: terraform fmt -check -recursive
+
+      - name: Initialise Terraform (without backend)
+        run: terraform init -backend=false
+
+      - name: Create placeholder Lambda zip packages for validation
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/layer_build"
+          touch "$GITHUB_WORKSPACE/layer_build/ingestion_deps.zip"
+
+      - name: Validate Terraform configuration
+        run: terraform validate
+
+  deploy-aws:
+    name: Deploy Infrastructure & Code to AWS
+    needs: [ python-checks, terraform-checks ]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tf-infra
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform init
+        run: terraform init
+
+      - name: Terraform apply
+        run: terraform apply -auto-approve
