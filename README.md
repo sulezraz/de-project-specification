@@ -97,19 +97,19 @@ make run-checks     # Run security, formatting, linting, SQL and test checks
 make run-checks-fix # Automatically fix formatting and linting issues, then run all checks
 ```
 
-### Part 3: Data Extraction and Ingestion
+### Part 3: AWS Infrastructure Setup
 
-Provision AWS infrastructure with Terraform, extract data from all 11 ToteSys tables and upload timestamped CSV files to the ingestion bucket in S3.
+Use Terraform to set up the shared S3 buckets, ingestion Lambda, dependency layer and IAM permissions. If the team has already deployed the pipeline, skip to **Part 4** to run ingestion.
 
-#### 1. Provision AWS infrastructure
-Before deploying, check the following:
+#### 1. Check AWS access and prerequisites
+- Before deploying, check the following:
 - AWS account and identity using `aws sts get-caller-identity`.
 - **IAM role** permissions.
 - Terraform state bucket and **Secrets Manager** access.
 
-From the project's root directory, run:
+#### 2. Build the Lambda layer and review the plan
+From the project root with `.venv` active, build `layer_build/ingestion_deps.zip` before validating Terraform.
 ```bash
-# Build the Lambda dependency layer before Terraform validation
 chmod +x scripts/build_layer.sh
 ./scripts/build_layer.sh
 
@@ -118,57 +118,39 @@ terraform init
 terraform fmt
 terraform validate
 terraform plan
+```
+
+#### 3. Deploy the reviewed changes
+**Applying changes affects the whole team's AWS environment.** Stop if the plan shows unexpected changes, replacements or deletions, especially removal of the ingestion schedule or its IAM role.
+
+If the team intends to deploy these changes, run the following from `tf-infra` and review the plan again before confirming.
+```bash
 terraform apply
 cd ..
 ```
 
-Terraform provisions the S3 ingestion and processed buckets required for the data pipeline.
+### Part 4: Data Extraction and Ingestion
 
-#### 2. Extract data from ToteSys
-From the project's root directory, run:
-```bash
-make extract
-```
+AWS Lambda checks all 11 ToteSys tables for new or updated records since each table's last saved timestamp (checkpoint). It uploads one CSV per changed table to the shared S3 bucket. If nothing has changed, no new CSVs are created.
 
-The extraction process connects to the ToteSys PostgreSQL database using Psycopg and extracts records from all 11 source tables.
+After processing all 11 tables successfully, Lambda updates `state/last_updated.json` in S3. Only tables with a new CSV get a new checkpoint.
 
-The extracted data is stored in CSV format within the data/raw/ directory, with column headers dynamically retrieved from the database.
+#### 1. Extract data from ToteSys with brief test
+Open **AWS Lambda → Functions → `etl-ingestion-lambda` → Test**. Enter `{}` as the event JSON and choose **Test**.
 
-#### 3. Ingest data into S3
-From the project's root directory, run:
-```bash
-make ingest
-```
+#### 2. Verify the uploads in S3
+Open the `etl-ingestion-*` bucket in S3. Check the table folders for CSVs with the run's UTC timestamp, then check the corresponding timestamps in `state/last_updated.json`.
 
-The Makefile automatically:
-
-Activates the Python virtual environment.
-
-Retrieves the ingestion bucket name from Terraform outputs.
-
-Sets the DATA_BUCKET environment variable.
-
-Executes the ingestion script.
-
-There is no need to manually configure the bucket name or export the environment variable. This ensures the ingestion process remains compatible when AWS infrastructure is destroyed and recreated.
-
-Files are uploaded using Boto3 and organised into folders corresponding to their source tables.
-
-Each uploaded CSV file includes a UTC timestamp.
-
-File naming convention:
-
-<table_name>_YYYYMMDD_HHMMSS.csv
-
-Example S3 bucket structure:
-
+Example S3 bucket structure
+```text
 etl-ingestion-*/
 ├── currency/
 │   ├── currency_20261215_080000.csv
 │   └── currency_20261215_081500.csv
 ├── staff/
 │   └── staff_20261215_080000.csv
-└── sales_order/
-    └── sales_order_20261215_080000.csv
-
-Timestamped filenames allow historical extractions to be retained, provided each filename is unique.
+├── sales_order/
+│   └── sales_order_20261215_080000.csv
+└── state/
+    └── last_updated.json
+```
