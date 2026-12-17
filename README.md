@@ -9,6 +9,8 @@ These setup instructions assume Ubuntu or Ubuntu running in WSL. After cloning, 
 
 ### Part 1: Setup
 
+Clone the repository, install dependencies, create a Python virtual environment and configure database access for development and testing.
+
 #### 1. Fork and clone
 Open the `de-project-specification` repository on GitHub and select **Fork** to create a copy under your GitHub account.
 
@@ -18,7 +20,12 @@ git clone https://github.com/YOUR_USERNAME/de-project-specification.git
 cd de-project-specification
 ```
 
-#### 2. Set up with Make
+#### 2. Install system dependencies (Ubuntu/WSL)
+```bash
+sudo apt install zip
+```
+
+#### 3. Set up with Make
 Run these **from the project's root directory**, in this order:
 ```bash
 make requirements && source .venv/bin/activate  # Create .venv, install dependencies and activate it
@@ -27,7 +34,7 @@ make create-envs                               # Create .env.development and .en
 
 The Makefile temporarily activates `.venv` when running Python commands. Once Make finishes, the temporary shell closes, so you must activate `.venv` separately to keep it active in your terminal.
 
-#### 3. Configure environment variables
+#### 4. Configure environment variables
 Update `.env.development` with your read-only ToteSys database credentials:
 ```env
 PGDATABASE=totesys
@@ -42,6 +49,8 @@ Configure `.env.test` separately for the test database.
 Ensure both environment files are included in `.gitignore` to prevent credentials from being committed to GitHub.
 
 ### Part 2: Checks
+
+Verify the virtual environment and ToteSys connection, then run automated tests and code quality checks.
 
 #### 1. Verify the virtual environment
 ```bash
@@ -90,6 +99,8 @@ make run-checks-fix # Automatically fix formatting and linting issues, then run 
 
 ### Part 3: Data Extraction and Ingestion
 
+Provision AWS infrastructure with Terraform, extract data from all 11 ToteSys tables and upload timestamped CSV files to the ingestion bucket in S3.
+
 #### 1. Provision AWS infrastructure
 Before deploying, check the following:
 - AWS account and identity using `aws sts get-caller-identity`.
@@ -98,8 +109,14 @@ Before deploying, check the following:
 
 From the project's root directory, run:
 ```bash
+# Build the Lambda dependency layer before Terraform validation
+chmod +x scripts/build_layer.sh
+./scripts/build_layer.sh
+
 cd tf-infra
 terraform init
+terraform fmt
+terraform validate
 terraform plan
 terraform apply
 cd ..
