@@ -21,7 +21,6 @@ resource "aws_lambda_function" "transform_lambda" {
     memory_size = 512
 
     layers = [
-    aws_lambda_layer_version.transform_deps_layer.arn,
     "arn:aws:lambda:eu-west-2:336392948345:layer:AWSSDKPandas-Python313:17"
     ]
 
