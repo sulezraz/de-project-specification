@@ -1,5 +1,12 @@
+from pathlib import Path
+
 import pandas as pd
 import pytest
+from dotenv import dotenv_values
+
+# Load test database credentials
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+TEST_ENV = dotenv_values(PROJECT_DIR / ".env.test")
 
 
 @pytest.fixture
@@ -9,13 +16,22 @@ def db_credentials(monkeypatch):
     monkeypatch.setenv("PGPASSWORD", "test_password")
     monkeypatch.setenv("PGHOST", "localhost")
     monkeypatch.setenv("PGPORT", "5432")
-    
+
+@pytest.fixture
+def warehouse_db_credentials(monkeypatch):
+    """Set temporary warehouse database credentials for testing."""
+    monkeypatch.setenv("W_PGDATABASE", TEST_ENV["W_PGDATABASE"])
+    monkeypatch.setenv("W_PGUSER", TEST_ENV["W_PGUSER"])
+    monkeypatch.setenv("W_PGPASSWORD", TEST_ENV["W_PGPASSWORD"])
+    monkeypatch.setenv("W_PGHOST", TEST_ENV["W_PGHOST"])
+    monkeypatch.setenv("W_PGPORT", TEST_ENV["W_PGPORT"])
+
 @pytest.fixture
 def sample_address_df():
     """Shared raw sample address matching totesys schema"""
     return pd.DataFrame(
         {
-            "address_id":[1,2,3],
+            "address_id": [1, 2, 3],
             "address_line_1": [
                 "304 Derwent Close",
                 "85 Keswick Drive",
