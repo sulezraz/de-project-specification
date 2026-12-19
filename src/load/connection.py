@@ -1,3 +1,4 @@
+# ----------------IMPORTS----------------------
 import json
 import os
 
@@ -5,25 +6,25 @@ import boto3
 import psycopg
 from dotenv import load_dotenv
 
-load_dotenv(".env.development")
+# ------------------SETUP----------------------
+load_dotenv(
+    ".env.development"
+)  # Enable local warehouse connections without AWS Secrets Manager
+
+CONNECT_TIMEOUT = 5  # Prevent prolonged database connection attempts
+
+SECRET_NAME = os.getenv(
+    "DB_SECRET_NAME"
+)  # Enable AWS Secrets Manager access when configured
+if SECRET_NAME:
+    client = boto3.client("secretsmanager")
 
 
+# ----------------FUNCTIONS--------------------
 def get_connection(database=None):
-    """Establish a connection to the PostgreSQL data warehouse using Psycopg.
-    Retrieve warehouse credentials from environment variables or AWS Secrets Manager when a secret name is configured.
-
-    Returns:
-        An active Psycopg connection to the data warehouse.
-    Raises:
-        RuntimeError: If no database name is provided or configured.
-        psycopg.OperationalError: If the database connection fails.
-    """
-    secret_name = os.getenv("DB_SECRET_NAME")
-
-    if secret_name:
-        client = boto3.client("secretsmanager")
+    if SECRET_NAME:
         secret = json.loads(
-            client.get_secret_value(SecretId=secret_name)["SecretString"]
+            client.get_secret_value(SecretId=SECRET_NAME)["SecretString"]
         )
         for key, value in secret.items():
             os.environ[key] = str(value)
@@ -43,6 +44,11 @@ def get_connection(database=None):
         password=db_password,
         host=db_host,
         port=db_port,
-        connect_timeout=5,
+        connect_timeout=CONNECT_TIMEOUT,
     )
     return connection
+
+
+# ----------------LOCAL TESTING----------------
+if __name__ == "__main__":
+    pass

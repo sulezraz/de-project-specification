@@ -9,18 +9,15 @@ coordinating warehouse loading through AWS Lambda.
 """
 
 # ----------------IMPORTS----------------------
-from functools import partial
 from io import BytesIO
 
 import boto3
 import pandas as pd
-from rich.pretty import pprint as rich_pprint
 
-pprint = partial(rich_pprint, expand_all=True)
-from .loader import build_upsert_query
+from .loader import upsert_currency
 
 # ------------------SETUP----------------------
-s3 = boto3.client("s3")
+s3 = boto3.client("s3")  # Enable S3 access and client reuse across Lambda invocations
 
 
 # ----------------FUNCTIONS--------------------
@@ -42,10 +39,11 @@ def get_parquet_file_from_processed_s3(
     return pd.read_parquet(BytesIO(raw_bytes), engine="pyarrow")
 
 
+# ----------------LOCAL TESTING----------------
 if __name__ == "__main__":
     bucket_name = "etl-processed-c987216ff249ac8544bb1fa7ea"
     object_key = "test/dim_currency/dim_currency_20261215.parquet"
 
     df = get_parquet_file_from_processed_s3(bucket_name, object_key)
 
-    build_upsert_query(df)
+    upsert_currency(df)
