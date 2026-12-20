@@ -77,57 +77,7 @@ terraform apply
 cd ..
 ```
 
-Terraform provisions the S3 ingestion and processed buckets required for the data pipeline.
 
-#### 2. Extract data from ToteSys
 
-From the project's root directory, run:
 
-```bash
-make extract
-```
 
-The extraction process connects to the ToteSys PostgreSQL database using Psycopg and extracts records from all 11 source tables.
-
-The extracted data is stored in CSV format within the data/raw/ directory, with column headers dynamically retrieved from the database.
-
-#### 3. Ingest data into S3
-
-From the project's root directory, run:
-
-```bash
-make ingest
-```
-
-The Makefile automatically:
-
-Activates the Python virtual environment.
-
-Retrieves the ingestion bucket name from Terraform outputs.
-
-Sets the DATA_BUCKET environment variable.
-
-Executes the ingestion script.
-
-There is no need to manually configure the bucket name or export the environment variable. This ensures the ingestion process remains compatible when AWS infrastructure is destroyed and recreated.
-
-Files are uploaded using Boto3 and organised into folders corresponding to their source tables.
-
-Each uploaded CSV file includes a UTC timestamp.
-
-File naming convention:
-
-<table_name>_YYYYMMDD_HHMMSS.csv
-
-Example S3 bucket structure:
-
-etl-ingestion-*/
-├── currency/
-│   ├── currency_20261215_080000.csv
-│   └── currency_20261215_081500.csv
-├── staff/
-│   └── staff_20261215_080000.csv
-└── sales_order/
-    └── sales_order_20261215_080000.csv
-
-Timestamped filenames allow historical extractions to be retained, provided each filename is unique.
