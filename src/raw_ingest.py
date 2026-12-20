@@ -39,6 +39,7 @@ def lambda_handler(event, context):
     state_dict = get_last_updated_state(bucket)
 
     for table in tables:
+        
         try:
             last_updated = state_dict.get(table, "1970-01-01 00:00:00")
             file_path = extract_data(table, last_updated)
@@ -58,8 +59,15 @@ def lambda_handler(event, context):
             logger.error(f"Error processing {table}: {e}", exc_info=True)
             raise
 
+       
+
 
     save_last_updated_state(bucket, state_dict)
+
+
+
+    
+     
 
 
 
