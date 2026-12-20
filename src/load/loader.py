@@ -1,5 +1,5 @@
 """
-RUN FILE: `AWS_PROFILE=team python -m src.load.handler`
+RUN FILE: `AWS_PROFILE=team python -m src.load.loader`
 
 Load transformed currency data into the PostgreSQL data warehouse.
 
