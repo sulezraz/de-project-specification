@@ -75,10 +75,10 @@ resource "aws_iam_role_policy_attachment" "transform_s3_attach" {
   policy_arn = aws_iam_policy.transform_s3_policy.arn
 }
 
-resource "aws_lambda_layer_version" "transform_deps_layer" {
-  layer_name          = "etl-transform-dependencies"
-  description         = "Contains dependencies for ETL transform"
-  filename            = "${path.module}/../layer_build/transform_deps.zip"
-  source_code_hash    = filebase64sha256("${path.module}/../layer_build/transform_deps.zip")
-  compatible_runtimes = ["python3.13"]
-}
+# resource "aws_lambda_layer_version" "transform_deps_layer" {
+#   layer_name          = "etl-transform-dependencies"
+#   description         = "Contains dependencies for ETL transform"
+#   filename            = "${path.module}/../layer_build/transform_deps.zip"
+#   source_code_hash    = filebase64sha256("${path.module}/../layer_build/transform_deps.zip")
+#   compatible_runtimes = ["python3.13"]
+# }
