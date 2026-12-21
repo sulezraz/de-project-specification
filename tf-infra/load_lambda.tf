@@ -78,11 +78,11 @@ resource "aws_iam_role_policy_attachment" "load_s3_attach" {
   role       = aws_iam_role.load_role.name
   policy_arn = aws_iam_policy.load_s3_policy.arn
 }
-
-resource "aws_lambda_layer_version" "load_deps_layer" {
-  layer_name          = "etl-load-dependencies"
-  description         = "Contains dependencies for ETL load"
-  filename            = "${path.module}/../layer_build/load_deps.zip"
-  source_code_hash    = filebase64sha256("${path.module}/../layer_build/load_deps.zip")
-  compatible_runtimes = ["python3.13"]
-}
+# ZIP needs to be created prior to running terraform if there are dependencies that lambda needs
+# resource "aws_lambda_layer_version" "load_deps_layer" {
+#   layer_name          = "etl-load-dependencies"
+#   description         = "Contains dependencies for ETL load"
+#   filename            = "${path.module}/../layer_build/load_deps.zip"
+#   source_code_hash    = filebase64sha256("${path.module}/../layer_build/load_deps.zip")
+#   compatible_runtimes = ["python3.13"]
+# }
