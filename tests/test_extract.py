@@ -1,59 +1,36 @@
-import csv
-import os
-from extract import extract_data
+from src.extract import extract_data
+from unittest.mock import patch, MagicMock
 
 
-def test_file_created():
-    table_name = "currency"
-    expected = True
+def test_returns_none_when_no_records():
+    mock_cursor = MagicMock()
+    mock_cursor.fetchall.return_value = []
 
-    result = extract_data(table_name)
+    mock_conn = MagicMock()
+    mock_conn.__enter__.return_value.cursor.return_value.__enter__.return_value = mock_cursor
 
-    assert os.path.isfile(result) == expected
+    with patch("src.extract.get_connection", return_value=mock_conn):
+        result = extract_data("address", "2026-12-01 10:00:00")
 
-
-def test_file_is_not_empty():
-    table_name = "currency"
-    expected = 0
-
-    result = extract_data(table_name)
-
-    assert os.stat(result).st_size > expected
+    assert result is None
 
 
-def test_correct_file_name():
-    table_name = "currency"
-    expected = "currency.csv"
+def test_returns_file_path_when_records_exist():
+    mock_cursor = MagicMock()
+    mock_cursor.fetchall.return_value = [
+        (1, "London"),
+        (2, "Manchester")
+    ]
+    mock_cursor.description = [
+        MagicMock(name="id"),
+        MagicMock(name="city")
+    ]
 
-    result = extract_data(table_name)
+    mock_conn = MagicMock()
+    mock_conn.cursor.return_value.__enter__.return_value = mock_cursor
 
-    assert os.path.basename(result) == expected
+    with patch("src.extract.get_connection", return_value=mock_conn):
+        with patch("builtins.open", MagicMock()):
+            result = extract_data("address", "2026-12-01 10:00:00")
 
-
-def test_correct_headers():
-    table_name = "currency"
-    expected = ["currency_id", "currency_code",
-                "created_at", "last_updated"]
-
-    result = extract_data(table_name)
-
-    with open(result, "r") as file:
-        reader = csv.reader(file)
-        headers = next(reader)
-
-    assert headers == expected
-
-
-def test_file_contains_records():
-    table_name = "currency"
-    expected = 0
-
-    result = extract_data(table_name)
-
-    with open(result, "r") as file:
-        reader = csv.reader(file)
-        next(reader)
-        records = list(reader)
-
-    assert len(records) > expected
-
+    assert result == "/tmp/address.csv"

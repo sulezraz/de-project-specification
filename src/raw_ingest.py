@@ -38,6 +38,8 @@ def lambda_handler(event, context):
 
     state_dict = get_last_updated_state(bucket)
 
+    most_recent_update = []
+
     for table in tables:
         
         try:
@@ -52,6 +54,11 @@ def lambda_handler(event, context):
                     Key=s3_key,
                 )
                 state_dict[table] = next_checkpoint
+
+                most_recent_update.append({
+                                "table_name": table,
+                                "s3_key": s3_key
+                                })
             else:
                 pass
 
@@ -64,6 +71,9 @@ def lambda_handler(event, context):
 
     save_last_updated_state(bucket, state_dict)
 
+    return most_recent_update
+
+   
 
 
     
