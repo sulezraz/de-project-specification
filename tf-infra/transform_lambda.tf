@@ -15,7 +15,7 @@ resource "aws_lambda_function" "transform_lambda" {
     role = aws_iam_role.transform_role.arn
     filename = data.archive_file.transform_zip.output_path
     runtime = "python3.13"
-    handler = "TBC.lambda_handler" # FIX
+    handler = "transform.lambda_handler" # FIX
     source_code_hash = data.archive_file.transform_zip.output_base64sha256
     timeout = 60
     memory_size = 512
