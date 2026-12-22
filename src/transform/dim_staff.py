@@ -81,4 +81,5 @@ def transform_dim_staff(df_staff, df_department):
 def load_and_transform_dim_staff(staff_csv_filename):
     df_staff = get_staff(staff_csv_filename)
     df_department = get_departments()
-    transform_dim_staff(df_staff, df_department)
+    
+    return transform_dim_staff(df_staff, df_department)
