@@ -29,7 +29,7 @@ import pandas as pd
 import boto3
 import awswrangler as wr
 import os
-from src.connection import get_connection
+
 
 # load staff file
 
