@@ -34,7 +34,7 @@ import os
 # load staff file
 
 def get_staff(staff_csv_filename):
-    raw_s3_bucket = os.environ[S3_BUCKET_NAME]
+    raw_s3_bucket = os.environ["S3_BUCKET_NAME"]
     raw_staff_path = f"s3://{raw_s3_bucket}/staff/{staff_csv_filename}"
 
     raw_staff_df = wr.s3.read_csv(path=raw_staff_path)
@@ -45,7 +45,7 @@ def get_staff(staff_csv_filename):
 
 
 def get_departments():
-    raw_s3_bucket = os.environ[S3_BUCKET_NAME]
+    raw_s3_bucket = os.environ["S3_BUCKET_NAME"]
     raw_path_dir = "department/"
 
     raw_path = f"s3://{raw_s3_bucket}/{raw_path_dir}"
@@ -81,4 +81,5 @@ def transform_dim_staff(df_staff, df_department):
 def load_and_transform_dim_staff(staff_csv_filename):
     df_staff = get_staff(staff_csv_filename)
     df_department = get_departments()
-    transform_dim_staff(df_staff, df_department)
+    
+    return transform_dim_staff(df_staff, df_department)
