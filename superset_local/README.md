@@ -35,10 +35,12 @@ superset_local/
 ## 1. Quick Start (Local Docker Sample Warehouse)
 
 1. **Start PostgreSQL and Apache Superset:**
+
    ```bash
    cd superset_local
    docker compose up -d
    ```
+
 2. **Open Superset:** Navigate to **`http://localhost:8088`** and sign in (`admin` / `admin`).
 3. **Import the Dashboard Bundle (first-time setup):**
    * Zip the exported folder (`zip -r totesys_executive.zip dashboards/totesys_executive/`).
@@ -53,6 +55,7 @@ The production OLAP tables on AWS RDS live under the **`warehouse`** schema (`wa
 
 1. **Deploy the Semantic Views to RDS:**
    Ensure your IP is whitelisted on port `5432` in the RDS Security Group, then run `deploy_rds_views.sh` (which sets `search_path TO public, warehouse` so all views build in `public` while reading from `warehouse`):
+
    ```bash
    cd superset_local
    chmod +x deploy_rds_views.sh
@@ -66,7 +69,9 @@ The production OLAP tables on AWS RDS live under the **`warehouse`** schema (`wa
 2. **Point Superset's `totesys_dw` Connection to RDS:**
    * In Superset, go to **Settings (`⚙`) → Database Connections → Edit `totesys_dw`**.
    * Update the **SQLAlchemy URI** to:
+
      ```text
      postgresql+psycopg2://<RDS_USER>:<RDS_PASSWORD>@<RDS_HOST>:5432/postgres?sslmode=require
      ```
+
    * Click **Test Connection** → **Finish**, then click **`...` → Force refresh** on **`ToteSys Executive Dashboard`**.
