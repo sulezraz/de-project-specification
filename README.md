@@ -137,6 +137,10 @@ terraform apply
 cd ..
 ```
 
+
+
+
+
 ### Part 4: Data Extraction and Ingestion
 
 AWS Lambda checks all 11 ToteSys tables for new or updated records since each table's last saved timestamp (checkpoint). It uploads one CSV per changed table to the shared S3 bucket. If nothing has changed, no new CSVs are created.
