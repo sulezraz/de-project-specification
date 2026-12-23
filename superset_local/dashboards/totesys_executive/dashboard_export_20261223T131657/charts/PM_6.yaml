@@ -1,0 +1,151 @@
+slice_name: "\u0394PM%"
+description: null
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  datasource: 1__table
+  viz_type: echarts_timeseries_bar
+  slice_id: 6
+  matrixify_enable: false
+  matrixify_mode_columns: disabled
+  matrixify_dimension_selection_mode_columns: members
+  matrixify_dimension_columns:
+    dimension: ''
+    values: []
+  matrixify_topn_value_columns: 10
+  matrixify_all_sort_by_columns: a_to_z
+  matrixify_topn_order_columns: true
+  matrixify_show_column_headers: true
+  matrixify_fit_columns_dynamically: true
+  matrixify_mode_rows: disabled
+  matrixify_dimension_selection_mode_rows: members
+  matrixify_dimension_rows:
+    dimension: ''
+    values: []
+  matrixify_topn_value_rows: 10
+  matrixify_all_sort_by_rows: a_to_z
+  matrixify_topn_order_rows: true
+  matrixify_show_row_labels: true
+  matrixify_row_height: 300
+  matrixify_charts_per_row: 4
+  matrixify_cell_title_template: ''
+  x_axis: month_start
+  time_grain_sqla: P1M
+  metrics:
+  - aggregate: null
+    column: null
+    datasourceWarning: false
+    expressionType: SQL
+    hasCustomLabel: false
+    label: 'NULLIF(AVG(mom_change_pct), 0) / 100.0
+
+      '
+    optionName: metric_7nhwhzc7006_lrznr9y5ya
+    sqlExpression: 'NULLIF(AVG(mom_change_pct), 0) / 100.0
+
+      '
+  groupby: []
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: month_start
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_i353diy01hj_est7d53kiln
+  - expressionType: SIMPLE
+    subject: currency_code
+    operator: IN
+    operatorId: IN
+    comparator:
+    - GBP
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_55ywxxvanul_5eh8wqpvot2
+  - expressionType: SIMPLE
+    subject: waterfall_delta
+    operator: IS NOT NULL
+    operatorId: IS_NOT_NULL
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_nux1t1julii_4tqjfryrcu6
+  row_limit: 10000
+  truncate_metric: true
+  show_empty_columns: true
+  comparison_type: values
+  annotation_layers: []
+  forecastEnabled: false
+  forecastPeriods: 10
+  forecastInterval: 0.8
+  orientation: vertical
+  x_axis_title: ''
+  x_axis_title_margin: 0
+  y_axis_title: ''
+  y_axis_title_margin: 15
+  y_axis_title_position: Left
+  sort_series_type: sum
+  sort_series_ascending: false
+  color_scheme: ibcs_variance
+  show_value: true
+  stack: Stack
+  only_total: true
+  minorTicks: false
+  zoomable: false
+  show_legend: false
+  x_axis_time_format: smart_date
+  x_axis_number_format: ~g
+  xAxisLabelRotation: 0
+  xAxisLabelInterval: auto
+  y_axis_format: +.1%
+  currency_format: {}
+  logAxis: false
+  minorSplitLine: false
+  truncateYAxis: false
+  y_axis_bounds:
+  - null
+  - null
+  truncateXAxis: true
+  force_max_interval: false
+  rich_tooltip: true
+  showTooltipTotal: true
+  showTooltipPercentage: false
+  tooltipSortByMetric: false
+  tooltipTimeFormat: smart_date
+  echart_options: "{\n  grid: { left: 22, right: 72, top: 10, bottom: 5, containLabel:\
+    \ false },\n  yAxis: { show: false },\n  xAxis: { axisLabel: { show: false },\
+    \ axisTick: { show: false } },\n  visualMap: {\n    show: false,\n    type: \"\
+    piecewise\",\n    dimension: 1,\n    pieces: [\n      { gt: 0, color: \"#008E46\"\
+    \ },\n      { lt: 0, color: \"#E00000\" }\n    ]\n  }\n}\n"
+  extra_form_data: {}
+  dashboards:
+  - 1
+query_context: '{"datasource":{"id":1,"type":"table"},"force":false,"queries":[{"filters":[{"col":"month_start","op":"TEMPORAL_RANGE","val":"No
+  filter"},{"col":"currency_code","op":"IN","val":["GBP"]},{"col":"waterfall_delta","op":"IS
+  NOT NULL"}],"extras":{"time_grain_sqla":"P1M","having":"","where":""},"applied_time_extras":{},"columns":[{"timeGrain":"P1M","columnType":"BASE_AXIS","sqlExpression":"month_start","label":"month_start","expressionType":"SQL","isColumnReference":true}],"metrics":[{"aggregate":null,"column":null,"datasourceWarning":false,"expressionType":"SQL","hasCustomLabel":false,"label":"NULLIF(AVG(mom_change_pct),
+  0) / 100.0\n","optionName":"metric_7nhwhzc7006_lrznr9y5ya","sqlExpression":"NULLIF(AVG(mom_change_pct),
+  0) / 100.0\n"}],"orderby":[[{"aggregate":null,"column":null,"datasourceWarning":false,"expressionType":"SQL","hasCustomLabel":false,"label":"NULLIF(AVG(mom_change_pct),
+  0) / 100.0\n","optionName":"metric_7nhwhzc7006_lrznr9y5ya","sqlExpression":"NULLIF(AVG(mom_change_pct),
+  0) / 100.0\n"},false]],"annotation_layers":[],"row_limit":10000,"series_columns":[],"series_limit":0,"group_others_when_limit_reached":false,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"time_offsets":[],"post_processing":[{"operation":"pivot","options":{"index":["month_start"],"columns":[],"aggregates":{"NULLIF(AVG(mom_change_pct),
+  0) / 100.0\n":{"operator":"mean"}},"drop_missing_columns":false}},{"operation":"flatten"}]}],"form_data":{"datasource":"1__table","viz_type":"echarts_timeseries_bar","slice_id":6,"matrixify_enable":false,"matrixify_mode_columns":"disabled","matrixify_dimension_selection_mode_columns":"members","matrixify_dimension_columns":{"dimension":"","values":[]},"matrixify_topn_value_columns":10,"matrixify_all_sort_by_columns":"a_to_z","matrixify_topn_order_columns":true,"matrixify_show_column_headers":true,"matrixify_fit_columns_dynamically":true,"matrixify_mode_rows":"disabled","matrixify_dimension_selection_mode_rows":"members","matrixify_dimension_rows":{"dimension":"","values":[]},"matrixify_topn_value_rows":10,"matrixify_all_sort_by_rows":"a_to_z","matrixify_topn_order_rows":true,"matrixify_show_row_labels":true,"matrixify_row_height":300,"matrixify_charts_per_row":4,"matrixify_cell_title_template":"","x_axis":"month_start","time_grain_sqla":"P1M","metrics":[{"aggregate":null,"column":null,"datasourceWarning":false,"expressionType":"SQL","hasCustomLabel":false,"label":"NULLIF(AVG(mom_change_pct),
+  0) / 100.0\n","optionName":"metric_7nhwhzc7006_lrznr9y5ya","sqlExpression":"NULLIF(AVG(mom_change_pct),
+  0) / 100.0\n"}],"groupby":[],"adhoc_filters":[{"expressionType":"SIMPLE","subject":"month_start","operator":"TEMPORAL_RANGE","comparator":"No
+  filter","clause":"WHERE","sqlExpression":null,"isExtra":false,"isNew":false,"datasourceWarning":false,"filterOptionName":"filter_i353diy01hj_est7d53kiln"},{"expressionType":"SIMPLE","subject":"currency_code","operator":"IN","operatorId":"IN","comparator":["GBP"],"clause":"WHERE","sqlExpression":null,"isExtra":false,"isNew":false,"datasourceWarning":false,"filterOptionName":"filter_55ywxxvanul_5eh8wqpvot2"},{"expressionType":"SIMPLE","subject":"waterfall_delta","operator":"IS
+  NOT NULL","operatorId":"IS_NOT_NULL","clause":"WHERE","sqlExpression":null,"isExtra":false,"isNew":false,"datasourceWarning":false,"filterOptionName":"filter_nux1t1julii_4tqjfryrcu6"}],"row_limit":10000,"truncate_metric":true,"show_empty_columns":true,"comparison_type":"values","annotation_layers":[],"forecastEnabled":false,"forecastPeriods":10,"forecastInterval":0.8,"orientation":"vertical","x_axis_title":"","x_axis_title_margin":0,"y_axis_title":"","y_axis_title_margin":15,"y_axis_title_position":"Left","sort_series_type":"sum","sort_series_ascending":false,"color_scheme":"ibcs_variance","show_value":true,"stack":"Stack","only_total":true,"minorTicks":false,"zoomable":false,"show_legend":false,"x_axis_time_format":"smart_date","x_axis_number_format":"~g","xAxisLabelRotation":0,"xAxisLabelInterval":"auto","y_axis_format":"+.1%","currency_format":{},"logAxis":false,"minorSplitLine":false,"truncateYAxis":false,"y_axis_bounds":[null,null],"truncateXAxis":true,"force_max_interval":false,"rich_tooltip":true,"showTooltipTotal":true,"showTooltipPercentage":false,"tooltipSortByMetric":false,"tooltipTimeFormat":"smart_date","echart_options":"{\n  grid:
+  { left: 22, right: 72, top: 10, bottom: 5, containLabel: false },\n  yAxis: { show:
+  false },\n  xAxis: { axisLabel: { show: false }, axisTick: { show: false } },\n  visualMap:
+  {\n    show: false,\n    type: \"piecewise\",\n    dimension: 1,\n    pieces: [\n      {
+  gt: 0, color: \"#008E46\" },\n      { lt: 0, color: \"#E00000\" }\n    ]\n  }\n}\n","extra_form_data":{},"dashboards":[1],"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 21df8d17-ae03-4745-b79a-efc21d85abeb
+version: 1.0.0
+dataset_uuid: 876ebdc2-a917-4ec0-830f-cc1d9011a3dc

@@ -1,0 +1,130 @@
+slice_name: ToteSys Ltd. | Gross contribution in kGBP | AC
+description: null
+certified_by: null
+certification_details: null
+viz_type: waterfall
+params:
+  datasource: 1__table
+  viz_type: waterfall
+  slice_id: 1
+  matrixify_enable: false
+  matrixify_mode_columns: disabled
+  matrixify_dimension_selection_mode_columns: members
+  matrixify_dimension_columns:
+    dimension: ''
+    values: []
+  matrixify_topn_value_columns: 10
+  matrixify_all_sort_by_columns: a_to_z
+  matrixify_topn_order_columns: true
+  matrixify_show_column_headers: true
+  matrixify_fit_columns_dynamically: true
+  matrixify_mode_rows: disabled
+  matrixify_dimension_selection_mode_rows: members
+  matrixify_dimension_rows:
+    dimension: ''
+    values: []
+  matrixify_topn_value_rows: 10
+  matrixify_all_sort_by_rows: a_to_z
+  matrixify_topn_order_rows: true
+  matrixify_show_row_labels: true
+  matrixify_row_height: 300
+  matrixify_charts_per_row: 4
+  matrixify_cell_title_template: ''
+  x_axis: month_start
+  time_grain_sqla: P1M
+  groupby: []
+  metric:
+    aggregate: SUM
+    column:
+      advanced_data_type: null
+      certification_details: null
+      certified_by: null
+      column_name: waterfall_delta
+      description: null
+      expression: ''
+      filterable: true
+      groupby: true
+      id: 7
+      is_certified: false
+      is_dttm: false
+      python_date_format: null
+      type: column
+      type_generic: 0
+      uuid: 466c8210-2380-481b-8e99-278e4d7f0730
+      verbose_name: null
+      warning_markdown: null
+    datasourceWarning: false
+    expressionType: SIMPLE
+    hasCustomLabel: false
+    label: SUM(waterfall_delta)
+    optionName: metric_9t99cslysj_tnpe7s6r3g
+    sqlExpression: null
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    datasourceWarning: false
+    expressionType: SIMPLE
+    filterOptionName: filter_svpr8c5ck2p_wqy2qcnehi
+    isExtra: false
+    isNew: false
+    operator: TEMPORAL_RANGE
+    sqlExpression: null
+    subject: month_start
+  - clause: WHERE
+    comparator:
+    - GBP
+    datasourceWarning: false
+    expressionType: SIMPLE
+    filterOptionName: filter_w4n5beat52a_sxad0v6heu
+    isExtra: false
+    isNew: false
+    operator: IN
+    operatorId: IN
+    sqlExpression: null
+    subject: currency_code
+  - clause: WHERE
+    datasourceWarning: false
+    expressionType: SIMPLE
+    filterOptionName: filter_wczcpzv59x_tl5dr30gy9
+    isExtra: false
+    isNew: false
+    operator: IS NOT NULL
+    operatorId: IS_NOT_NULL
+    sqlExpression: null
+    subject: waterfall_delta
+  row_limit: 10000
+  show_value: true
+  show_legend: false
+  increase_color:
+    a: 1
+    b: 70
+    g: 142
+    r: 0
+  decrease_color:
+    a: 1
+    b: 0
+    g: 0
+    r: 224
+  show_total: true
+  total_color:
+    a: 1
+    b: 64
+    g: 64
+    r: 64
+  x_axis_label: ''
+  x_axis_time_format: smart_date
+  x_ticks_layout: auto
+  y_axis_label: '  '
+  y_axis_format: ',.3~s'
+  extra_form_data: {}
+  dashboards:
+  - 1
+query_context: '{"datasource":{"id":1,"type":"table"},"force":false,"queries":[{"filters":[{"col":"month_start","op":"TEMPORAL_RANGE","val":"No
+  filter"},{"col":"currency_code","op":"IN","val":["GBP"]},{"col":"waterfall_delta","op":"IS
+  NOT NULL"}],"extras":{"time_grain_sqla":"P1M","having":"","where":""},"applied_time_extras":{},"columns":[{"timeGrain":"P1M","columnType":"BASE_AXIS","sqlExpression":"month_start","label":"month_start","expressionType":"SQL","isColumnReference":true}],"metrics":[{"aggregate":"SUM","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"waterfall_delta","description":null,"expression":"","filterable":true,"groupby":true,"id":7,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"column","type_generic":0,"uuid":"466c8210-2380-481b-8e99-278e4d7f0730","verbose_name":null,"warning_markdown":null},"datasourceWarning":false,"expressionType":"SIMPLE","hasCustomLabel":false,"label":"SUM(waterfall_delta)","optionName":"metric_9t99cslysj_tnpe7s6r3g","sqlExpression":null}],"orderby":[["month_start",true]],"annotation_layers":[],"row_limit":10000,"series_limit":0,"group_others_when_limit_reached":false,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{}}],"form_data":{"datasource":"1__table","viz_type":"waterfall","slice_id":1,"matrixify_enable":false,"matrixify_mode_columns":"disabled","matrixify_dimension_selection_mode_columns":"members","matrixify_dimension_columns":{"dimension":"","values":[]},"matrixify_topn_value_columns":10,"matrixify_all_sort_by_columns":"a_to_z","matrixify_topn_order_columns":true,"matrixify_show_column_headers":true,"matrixify_fit_columns_dynamically":true,"matrixify_mode_rows":"disabled","matrixify_dimension_selection_mode_rows":"members","matrixify_dimension_rows":{"dimension":"","values":[]},"matrixify_topn_value_rows":10,"matrixify_all_sort_by_rows":"a_to_z","matrixify_topn_order_rows":true,"matrixify_show_row_labels":true,"matrixify_row_height":300,"matrixify_charts_per_row":4,"matrixify_cell_title_template":"","x_axis":"month_start","time_grain_sqla":"P1M","groupby":[],"metric":{"aggregate":"SUM","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"waterfall_delta","description":null,"expression":"","filterable":true,"groupby":true,"id":7,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"column","type_generic":0,"uuid":"466c8210-2380-481b-8e99-278e4d7f0730","verbose_name":null,"warning_markdown":null},"datasourceWarning":false,"expressionType":"SIMPLE","hasCustomLabel":false,"label":"SUM(waterfall_delta)","optionName":"metric_9t99cslysj_tnpe7s6r3g","sqlExpression":null},"adhoc_filters":[{"clause":"WHERE","comparator":"No
+  filter","datasourceWarning":false,"expressionType":"SIMPLE","filterOptionName":"filter_svpr8c5ck2p_wqy2qcnehi","isExtra":false,"isNew":false,"operator":"TEMPORAL_RANGE","sqlExpression":null,"subject":"month_start"},{"clause":"WHERE","comparator":["GBP"],"datasourceWarning":false,"expressionType":"SIMPLE","filterOptionName":"filter_w4n5beat52a_sxad0v6heu","isExtra":false,"isNew":false,"operator":"IN","operatorId":"IN","sqlExpression":null,"subject":"currency_code"},{"clause":"WHERE","datasourceWarning":false,"expressionType":"SIMPLE","filterOptionName":"filter_wczcpzv59x_tl5dr30gy9","isExtra":false,"isNew":false,"operator":"IS
+  NOT NULL","operatorId":"IS_NOT_NULL","sqlExpression":null,"subject":"waterfall_delta"}],"row_limit":10000,"show_value":true,"show_legend":false,"increase_color":{"a":1,"b":70,"g":142,"r":0},"decrease_color":{"a":1,"b":0,"g":0,"r":224},"show_total":true,"total_color":{"a":1,"b":64,"g":64,"r":64},"x_axis_label":"","x_axis_time_format":"smart_date","x_ticks_layout":"auto","y_axis_label":"  ","y_axis_format":",.3~s","extra_form_data":{},"dashboards":[1],"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 9b5c22a0-05a4-4d88-8f5d-5eb181243a46
+version: 1.0.0
+dataset_uuid: 876ebdc2-a917-4ec0-830f-cc1d9011a3dc
