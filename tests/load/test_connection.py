@@ -38,7 +38,9 @@ def test_missing_database(warehouse_db_credentials, monkeypatch):
 def test_connection_failure(mock_connect, warehouse_db_credentials):
     """Verify that database connection failures are propagated."""
 
-    mock_connect.side_effect = psycopg.OperationalError("Connection refused")  # Simulate a database connection failure
+    mock_connect.side_effect = psycopg.OperationalError(
+        "Connection refused"
+    )  # Simulate a database connection failure
 
     with pytest.raises(psycopg.OperationalError, match="Connection refused"):
         get_connection()

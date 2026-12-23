@@ -84,3 +84,8 @@ def upsert_currency(df: pd.DataFrame):
                 """,
             records,
         )
+
+
+# ----------------LOCAL TESTING----------------
+if __name__ == "__main__":
+    upsert_currency

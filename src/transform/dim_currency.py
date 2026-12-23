@@ -4,7 +4,6 @@ from typing import Any
 
 import pandas as pd
 
-
 DIM_CURRENCY_COLUMNS = [
     "currency_id",
     "currency_code",

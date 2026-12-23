@@ -1,5 +1,7 @@
-import pytest
 from unittest.mock import patch
+
+import pytest
+
 from src.connection import get_connection
 
 
@@ -12,7 +14,7 @@ def test_create_connection(mock_connect, db_credentials):
         user="test_user",
         password="test_password",
         host="localhost",
-        port="5432"
+        port="5432",
     )
 
     assert result == mock_connect.return_value
@@ -34,5 +36,5 @@ def test_database_override(mock_connect, db_credentials):
         user="test_user",
         password="test_password",
         host="localhost",
-        port="5432"
+        port="5432",
     )

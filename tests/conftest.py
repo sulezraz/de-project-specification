@@ -17,6 +17,7 @@ def db_credentials(monkeypatch):
     monkeypatch.setenv("PGHOST", "localhost")
     monkeypatch.setenv("PGPORT", "5432")
 
+
 @pytest.fixture
 def warehouse_db_credentials(monkeypatch):
     """Set temporary warehouse database credentials for testing."""
@@ -25,6 +26,7 @@ def warehouse_db_credentials(monkeypatch):
     monkeypatch.setenv("W_PGPASSWORD", TEST_ENV["W_PGPASSWORD"])
     monkeypatch.setenv("W_PGHOST", TEST_ENV["W_PGHOST"])
     monkeypatch.setenv("W_PGPORT", TEST_ENV["W_PGPORT"])
+
 
 @pytest.fixture
 def sample_address_df():
