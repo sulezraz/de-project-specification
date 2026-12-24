@@ -4,7 +4,6 @@ from typing import Any
 
 import pandas as pd
 
-
 DIM_DESIGN_COLUMNS = [
     "design_id",
     "design_name",

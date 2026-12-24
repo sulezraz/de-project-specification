@@ -1,5 +1,5 @@
-# run chmod +x scripts/build_layer.sh before running script
-# then run ./scripts/build_layer.sh to create the layer
+# run `chmod +x scripts/build_layer.sh` before running script
+# then run `./scripts/build_layer.sh` to create the layer
 
 #!/usr/bin/env bash
 set -euo pipefail
